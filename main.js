@@ -11,7 +11,7 @@ addEventListener('pointermove',e=>{c.style.translate=`${e.clientX}px ${e.clientY
 // inquiry form (no backend: opens an email draft)
 const form=$('form');
 if(form){const p=new URLSearchParams(location.search).get('product');if(p)form.product.value=p;
-form.onsubmit=e=>{e.preventDefault();const body=[...new FormData(form)].map(([k,v])=>k+': '+v).join('\n');window.open('https://wa.me/923217800278?text='+encodeURIComponent('New inquiry\n'+body),'_blank','noopener');location.href='mailto:adeelmirza@purlstudios.com?subject=Inquiry&body='+encodeURIComponent(body);form.querySelector('[role=status]').textContent='WhatsApp and your email app should open with your inquiry. Press send to deliver it.'}}
+form.onsubmit=e=>{e.preventDefault();const body=[...new FormData(form)].map(([k,v])=>k+': '+v).join('\n');window.open('https://wa.me/923217800278?text='+encodeURIComponent('New inquiry\n'+body),'_blank','noopener');location.href='mailto:Info@mongoltex.com?subject=Inquiry&body='+encodeURIComponent(body);form.querySelector('[role=status]').textContent='WhatsApp and your email app should open with your inquiry. Press send to deliver it.'}}
 if(window.gsap&&!calm){
 gsap.registerPlugin(ScrollTrigger);
 const reveal=(s,from)=>$$(s).forEach(el=>gsap.from(el,{...from,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
