@@ -38,3 +38,7 @@ if($('.tabs')){const box=$('#catalogue'),show=id=>{$$('.tab').forEach(t=>t.class
 const fromHash=()=>{const id=location.hash.slice(1);if($$('.tab').some(t=>t.id===id)){show(id);box.scrollIntoView()}};
 box.classList.add('js-tabs');show('tshirts');$$('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 addEventListener('hashchange',fromHash);addEventListener('load',()=>setTimeout(fromHash,300))}
+
+// hide navbar on scroll down past 120px
+let lastY=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-lastY)<6&&y>120)return;$('header').classList.toggle('nav-hide',y>120&&y>lastY&&!$('#nav').classList.contains('open'));lastY=y},{passive:true});
+if(location.hash==='#process')addEventListener('load',()=>setTimeout(()=>$('#process')?.scrollIntoView(),300));
