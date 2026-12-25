@@ -58,3 +58,9 @@ iframe.map{display:block;width:100%;height:320px;border:1px solid var(--border-h
 .cur iframe.map{cursor:auto!important}
 .panels{display:flex;gap:12px;height:min(66svh,560px);margin-top:20px}.panels a{flex:1;position:relative;overflow:hidden;border-radius:22px;transition:flex .6s ease}.panels a:hover,.panels a:focus-visible{flex:2.2}.panels img{width:100%;height:100%;object-fit:cover}.panels a>div{position:absolute;inset:auto 0 0;padding:70px 26px 22px;background:linear-gradient(transparent,#06172bee)}.panels h3,.panels p{color:#fff;margin-bottom:6px}
 @media(max-width:800px){.panels{flex-direction:column;height:auto}.panels a,.panels a:hover{flex:none;height:280px}}
+
+/* catalogue tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.tabs button{padding:11px 20px;border:1px solid var(--brand-primary);border-radius:30px;background:var(--bg-surface);color:var(--brand-primary);font:600 .95rem Inter,sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--brand-primary);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--brand-accent);outline-offset:2px}
+.tab{scroll-margin-top:200px}.js-tabs .tab:not(.on){display:none}.tabhead{display:flex;gap:20px;align-items:center}.tabhead .media{width:180px;flex:none;aspect-ratio:4/3}
+#catalogue th{color:var(--brand-primary);border-bottom:2px solid var(--brand-accent)}

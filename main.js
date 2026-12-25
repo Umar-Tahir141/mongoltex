@@ -28,7 +28,13 @@ const t=$('.track');
 if(t){const d=()=>t.scrollWidth-innerWidth;gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'.rail',pin:true,scrub:1,end:()=>'+='+d(),invalidateOnRefresh:true}})}
 // fibre-to-shipment frames
 const f=$$('.story article');
-if(f.length){const tl=gsap.timeline({scrollTrigger:{trigger:'.story',pin:true,scrub:1,end:'+=300%'}});
+if(f.length){const tl=gsap.timeline({scrollTrigger:{trigger:'.story',pin:true,scrub:1,end:'+='+(f.length-1)*100+'%'}});
 f.slice(1).forEach(a=>tl.fromTo(a,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)'}).to({}, {duration:.4}))}
 return()=>document.body.classList.remove('pin')});
 addEventListener('load',()=>ScrollTrigger.refresh())}
+
+// catalogue tabs
+if($('.tabs')){const box=$('#catalogue'),show=id=>{$$('.tab').forEach(t=>t.classList.toggle('on',t.id===id));$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===id));window.ScrollTrigger&&ScrollTrigger.refresh()};
+const fromHash=()=>{const id=location.hash.slice(1);if($$('.tab').some(t=>t.id===id)){show(id);box.scrollIntoView()}};
+box.classList.add('js-tabs');show('tshirts');$$('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+addEventListener('hashchange',fromHash);addEventListener('load',()=>setTimeout(fromHash,300))}
